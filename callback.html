@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EngenharIA — Autorização TikTok</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #e2e8f0; margin: 0; padding: 32px; display: grid; place-items: center; min-height: 100vh; box-sizing: border-box; }
+    .card { max-width: 720px; width: 100%; background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 28px; box-shadow: 0 20px 50px rgba(0,0,0,.35); }
+    h1 { margin: 0 0 12px; font-size: 1.35rem; color: #f8fafc; }
+    p { line-height: 1.5; color: #cbd5e1; margin: 0 0 14px; }
+    textarea { width: 100%; min-height: 110px; box-sizing: border-box; background: #0f172a; color: #38bdf8; border: 1px solid #334155; border-radius: 8px; padding: 12px; font-family: ui-monospace, monospace; font-size: 0.85rem; }
+    button { margin-top: 12px; background: #38bdf8; color: #0f172a; border: 0; border-radius: 8px; padding: 10px 18px; font-weight: 700; cursor: pointer; }
+    .ok { color: #4ade80; font-size: 0.9rem; margin-left: 10px; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>Retorno OAuth do TikTok recebido</h1>
+    <p>Copie a URL completa abaixo e cole no campo de callback do Dashboard do EngenharIA para concluir a autorização.</p>
+    <textarea id="urlBox" readonly></textarea>
+    <div>
+      <button id="copyBtn" type="button">Copiar URL completa</button>
+      <span id="status" class="ok"></span>
+    </div>
+  </main>
+  <script>
+    // Preenche automaticamente com a URL atual contendo ?code=... e &state=...
+    const box = document.getElementById('urlBox');
+    box.value = window.location.href;
+    document.getElementById('copyBtn').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(box.value);
+        document.getElementById('status').textContent = 'Copiado!';
+      } catch {
+        box.select();
+        document.execCommand('copy');
+        document.getElementById('status').textContent = 'Copiado!';
+      }
+    });
+  </script>
+</body>
+</html>
